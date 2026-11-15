@@ -5,8 +5,12 @@
   var TIENDAS = { ios: null, android: null };
   var cuerpo = document.body;
   var tipo = cuerpo.getAttribute('data-tipo');
-  var codigo = new URLSearchParams(location.search).get('c') || '';
-  var valido = /^[A-Za-z0-9-]{4,40}$/.test(codigo);
+  var params = new URLSearchParams(location.search);
+  // Un grupo del feed viaja por su id (g); una invitacion, por su codigo (c).
+  var codigo = (tipo === 'perfil' ? params.get('g') : params.get('c')) || '';
+  var valido = tipo === 'perfil'
+    ? /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(codigo)
+    : /^[A-Za-z0-9-]{4,40}$/.test(codigo);
 
   var elCodigo = document.getElementById('codigo');
   var abrir = document.getElementById('abrir');
@@ -17,8 +21,9 @@
     invitacion.hidden = true;
     error.hidden = false;
   } else if (tipo) {
-    elCodigo.textContent = codigo;
-    var app = 'krewup://' + (tipo === 'noche' ? 'noche/' : 'unirse/') + encodeURIComponent(codigo);
+    if (elCodigo) elCodigo.textContent = codigo;
+    var ruta = tipo === 'noche' ? 'noche/' : tipo === 'perfil' ? 'grupo/' : 'unirse/';
+    var app = 'krewup://' + ruta + encodeURIComponent(codigo);
     abrir.setAttribute('href', app);
     // Si la app esta instalada, el telefono ofrece abrirla solo.
     setTimeout(function () { location.href = app; }, 400);
