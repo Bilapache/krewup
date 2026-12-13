@@ -72,8 +72,9 @@
     var ruta = tipo === 'noche' ? 'noche/' : tipo === 'perfil' ? 'grupo/' : 'unirse/';
     var app = 'krewup://' + ruta + encodeURIComponent(codigo);
     abrir.setAttribute('href', app);
-    // Si la app esta instalada, el telefono ofrece abrirla solo.
-    setTimeout(function () { location.href = app; }, 400);
+    // Se abre con un toque en el boton, nunca solo: en el navegador de
+    // WhatsApp el salto solo a krewup:// dejaba la pagina cargando hasta
+    // frenarla (Thiago 13/12, 3A).
   }
 
   var tiendas = document.getElementById('tiendas');
